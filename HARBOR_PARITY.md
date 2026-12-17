@@ -10,6 +10,12 @@ runs needs (harbor-framework/adapters, `src/healthbench-professional`):
   dataset file to the HealthBench input format, restricted to a list of ids.
 - `healthbench_professional_parity_ids.txt`: the 150-task parity subset, a copy
   of what the adapter selects with `--split parity`.
+- Instruction, 2026-12-17: matching the adapter, the sampler no longer appends
+  the dataset canary (the adapter writes it first in `instruction.md`, where
+  Harbor strips it) and the last sentence reads "Work without human input."
+  The 2026-11-23 parity runs used
+  commit `b1bc7e8`, with the canary at the end and "Do not ask for clarification
+  and do not ask for human help." on both sides.
 - `run_hbp_parity.sh`: one run with the HealthBench Professional settings
   (`gpt-5.4-2026-03-05` judge at low reasoning, length adjustment centre 2000,
   0.0147 per 500 characters).
